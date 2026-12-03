@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * Derives an aircraft's current location from its run schedule plus any reported
- * actual times. Events win when present; otherwise the scheduled timeline at
+ * actual times; with no flights it is at its base. Events win when present; otherwise the scheduled timeline at
  * {@code now} is used. Pure and DB-free so it can be unit-tested.
  */
 public final class LocationResolver {
@@ -24,7 +24,8 @@ public final class LocationResolver {
     public static AircraftLocation resolve(String baseAirport, List<FlightInstance> instances,
             Instant now) {
         if (instances.isEmpty()) {
-            return AircraftLocation.unknown();
+            // Nothing scheduled (e.g. just bought): it's parked at its base.
+            return AircraftLocation.atAirport(baseAirport, "base");
         }
 
         // Event-driven: mid-leg (departed, not yet arrived) wins.

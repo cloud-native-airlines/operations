@@ -45,10 +45,10 @@ public class EventService {
             throw ApiException.invalidRequest(
                     "Flight instance " + input.flightInstanceId() + " is not part of run " + runId);
         }
-        if (!instance.getAircraftId().equals(input.aircraftId())) {
+        if (!Objects.equals(instance.getAircraftId(), input.aircraftId())) {
             throw ApiException.invalidRequest(
                     "Event aircraft " + input.aircraftId() + " does not match the flight's aircraft "
-                            + instance.getAircraftId());
+                            + (instance.getAircraftId() == null ? "(none assigned)" : instance.getAircraftId()));
         }
 
         var existing = events.findById(new OperationalEvent.Key(runId, input.eventId()));

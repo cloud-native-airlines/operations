@@ -21,5 +21,10 @@ spring:
 operations:
   schedule:
     horizon-days: 7
+    # Minimum time an aircraft spends on the ground between two flights.
+    turnaround-minutes: 60
+    # A flight is planned to carry about this many passengers; a route's daily
+    # frequency is its demand divided by this.
+    planning-passengers-per-flight: 120
   simulator:
     base-url: ${SIMULATOR_URL:http://simulator:8000}

@@ -21,6 +21,18 @@ public class Route {
     @Column(name = "block_minutes", nullable = false)
     private int blockMinutes;
 
+    @Column(name = "daily_demand", nullable = false)
+    private int dailyDemand;
+
+    @Column(name = "flight_number_base")
+    private Integer flightNumberBase;
+
+    @Column(name = "offset_minutes", nullable = false)
+    private int offsetMinutes;
+
+    @Column(name = "return_route_id")
+    private String returnRouteId;
+
     protected Route() {
     }
 
@@ -38,5 +50,23 @@ public class Route {
 
     public int getBlockMinutes() {
         return blockMinutes;
+    }
+
+    /** Passengers per day who want to fly this route (one direction). */
+    public int getDailyDemand() {
+        return dailyDemand;
+    }
+
+    public Integer getFlightNumberBase() {
+        return flightNumberBase;
+    }
+
+    public int getOffsetMinutes() {
+        return offsetMinutes;
+    }
+
+    /** Set on the outbound route of a pair: the route flown back. */
+    public String getReturnRouteId() {
+        return returnRouteId;
     }
 }

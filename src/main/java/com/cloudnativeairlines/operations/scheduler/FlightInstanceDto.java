@@ -14,7 +14,11 @@ public record FlightInstanceDto(
         Instant scheduledArrival,
         Instant actualDeparture,
         Instant actualArrival,
-        String status) {
+        String status,
+        int demand,
+        Integer seats,
+        Integer passengers,
+        int unservedPassengers) {
 
     public static FlightInstanceDto from(FlightInstance i) {
         return new FlightInstanceDto(
@@ -28,6 +32,10 @@ public record FlightInstanceDto(
                 i.getScheduledArrival(),
                 i.getActualDeparture(),
                 i.getActualArrival(),
-                i.getStatus());
+                i.getStatus(),
+                i.getDemandPassengers(),
+                i.getSeats(),
+                i.getPassengers(),
+                i.getUnservedPassengers());
     }
 }

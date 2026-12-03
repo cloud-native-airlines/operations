@@ -1,9 +1,10 @@
 package com.cloudnativeairlines.operations.fleet;
 
 /**
- * Where an aircraft is right now within a run: parked at an airport, flying a leg,
- * or unknown (no schedule for the run). {@code source} is {@code "event"} when
- * derived from reported events, {@code "schedule"} when from the planned timeline.
+ * Where an aircraft is right now within a run: parked at an airport or flying a
+ * leg. {@code source} is {@code "event"} when derived from reported events,
+ * {@code "schedule"} when from the planned timeline, {@code "base"} when it has no
+ * flights and is simply at its base.
  */
 public record AircraftLocation(String state, String airport, Flight flight, String source) {
 

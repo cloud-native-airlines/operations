@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/** A fleet aircraft. {@code baseAirportCode} is where it starts each run. */
 @Entity
 @Table(name = "aircraft")
 public class Aircraft {
@@ -19,6 +20,12 @@ public class Aircraft {
     private String baseAirportCode;
 
     protected Aircraft() {
+    }
+
+    public Aircraft(String id, String type, String baseAirportCode) {
+        this.id = id;
+        this.type = type;
+        this.baseAirportCode = baseAirportCode;
     }
 
     public String getId() {

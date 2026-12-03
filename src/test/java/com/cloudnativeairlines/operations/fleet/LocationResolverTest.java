@@ -25,11 +25,12 @@ class LocationResolverTest {
     }
 
     @Test
-    void unknownWhenNoSchedule() {
+    void atBaseWhenNoFlights() {
         AircraftLocation loc = LocationResolver.resolve(BASE, List.of(),
                 Instant.parse("2026-01-01T12:00:00Z"));
-        assertThat(loc.state()).isEqualTo("unknown");
-        assertThat(loc.source()).isNull();
+        assertThat(loc.state()).isEqualTo("at_airport");
+        assertThat(loc.airport()).isEqualTo(BASE);
+        assertThat(loc.source()).isEqualTo("base");
     }
 
     @Test
